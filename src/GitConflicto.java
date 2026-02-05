@@ -1,12 +1,16 @@
 import java.util.Scanner;
 
-public class GitConflicto{
+public class GitConflicto {
+
+    public static final double DESCUENTO = 0.10;
+    public static final double UMBRAL_DESCUENTO = 1000.0;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
         double subtotal = pedirDouble(scanner, "Subtotal: ");
         double total = subtotal;
+        total = aplicarDescuentoSiAplica(total, subtotal);
 
         System.out.printf("Total a pagar: %.2f%n", total);
     }
@@ -15,4 +19,11 @@ public class GitConflicto{
         System.out.print(mensaje);
         return scanner.nextDouble();
     }
+    public static double aplicarDescuentoSiAplica(double total, double subtotal) {
+        if (subtotal > UMBRAL_DESCUENTO) {
+            total = total - (total * DESCUENTO);
+    }
+        return total;
+
+}
 }
